@@ -17,7 +17,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display font-semibold text-gold">Quick Links</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {[...navLinks, { to: "/donate", label: "Donate" } as const].map((l) => (
+            {navLinks.map((l) => (
               <li key={l.to}><Link to={l.to} className="text-primary-foreground/80 hover:text-gold">{l.label}</Link></li>
             ))}
           </ul>

@@ -140,7 +140,7 @@ function Index() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link to="/blog" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">View All Articles</Link>
+            <Link to="/news" className="font-display text-sm font-bold tracking-wider text-primary underline decoration-gold decoration-2 underline-offset-8 hover:text-gold">View All Articles</Link>
           </div>
         </div>
       </section>

@@ -1,11 +1,14 @@
 export const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/mission", label: "Mission & Values" },
-  { to: "/programs", label: "Programmes" },
-  { to: "/resources", label: "Resources" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about", label: "About Us" },
+  { to: "/mission", label: "Vision and Mission" },
+  { to: "/programs", label: "Courses and Programmes" },
+  { to: "/activities", label: "Activities and Achievements" },
+  { to: "/team", label: "Our Team and Leadership" },
+  { to: "/gallery", label: "Media Gallery" },
+  { to: "/news", label: "News and Announcements" },
+  { to: "/contact", label: "Contact Us" },
+  { to: "/donate", label: "Donations and Support" },
 ] as const;
 
 export type Programme = { title: string; summary: string; audience: string; format: string };

@@ -2,12 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, SectionTitle } from "@/components/site/PageHero";
 import { programmeGroups, posts, values } from "@/components/site/data";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
-      { title: "Blog — Lover of Deen Institution Online" },
+      { title: "News and Announcements — Lover of Deen Institution Online" },
       { name: "description", content: "Updates, reflections, announcements and news from Lover of Deen Institution Online." },
-      { property: "og:title", content: "Blog — Lover of Deen Institution Online" },
+      { property: "og:title", content: "News and Announcements — Lover of Deen Institution Online" },
       { property: "og:description", content: "Updates, reflections, announcements and news from Lover of Deen Institution Online." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
