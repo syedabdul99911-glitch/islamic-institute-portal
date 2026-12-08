@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const h = useContent("home");
   const settings = useContent("settings");
-  const { values } = useContent("mission");
+  const { values, mission } = useContent("mission");
   const { groups } = useContent("programmes");
   const { posts } = useContent("news");
   const featured = groups.map((g) => g.items[0]).filter((p) => p !== undefined).slice(0, 3);
@@ -79,7 +79,7 @@ function Index() {
       <section className="bg-emerald-deep islamic-pattern py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle eyebrow="OUR MISSION & VALUES" title={h.valuesTitle} light />
-          <p className="mx-auto mt-6 max-w-2xl text-center font-serif text-xl text-primary-foreground/80">{useContent("mission").mission}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-center font-serif text-xl text-primary-foreground/80">{mission}</p>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {values.map((v) => (
               <div key={v.name + v.text} className="rounded-t-[3rem] border border-gold/40 bg-primary/40 p-6 text-center backdrop-blur-sm">
