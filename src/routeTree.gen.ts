@@ -18,7 +18,6 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as ProgramsRouteImport } from './routes/programs'
-import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as TeamRouteImport } from './routes/team'
 
 const IndexRoute = IndexRouteImport.update({
@@ -66,11 +65,6 @@ const ProgramsRoute = ProgramsRouteImport.update({
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResourcesRoute = ResourcesRouteImport.update({
-  id: '/resources',
-  path: '/resources',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
@@ -87,7 +81,6 @@ export interface FileRoutesByFullPath {
   '/mission': typeof MissionRoute
   '/news': typeof NewsRoute
   '/programs': typeof ProgramsRoute
-  '/resources': typeof ResourcesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRoutesByTo {
@@ -100,7 +93,6 @@ export interface FileRoutesByTo {
   '/mission': typeof MissionRoute
   '/news': typeof NewsRoute
   '/programs': typeof ProgramsRoute
-  '/resources': typeof ResourcesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRoutesById {
@@ -114,7 +106,6 @@ export interface FileRoutesById {
   '/mission': typeof MissionRoute
   '/news': typeof NewsRoute
   '/programs': typeof ProgramsRoute
-  '/resources': typeof ResourcesRoute
   '/team': typeof TeamRoute
 }
 export interface FileRouteTypes {
@@ -129,7 +120,6 @@ export interface FileRouteTypes {
     | '/mission'
     | '/news'
     | '/programs'
-    | '/resources'
     | '/team'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -142,7 +132,6 @@ export interface FileRouteTypes {
     | '/mission'
     | '/news'
     | '/programs'
-    | '/resources'
     | '/team'
   id:
     | '__root__'
@@ -155,7 +144,6 @@ export interface FileRouteTypes {
     | '/mission'
     | '/news'
     | '/programs'
-    | '/resources'
     | '/team'
   fileRoutesById: FileRoutesById
 }
@@ -169,7 +157,6 @@ export interface RootRouteChildren {
   MissionRoute: typeof MissionRoute
   NewsRoute: typeof NewsRoute
   ProgramsRoute: typeof ProgramsRoute
-  ResourcesRoute: typeof ResourcesRoute
   TeamRoute: typeof TeamRoute
 }
 
@@ -238,13 +225,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/resources': {
-      id: '/resources'
-      path: '/resources'
-      fullPath: '/resources'
-      preLoaderRoute: typeof ResourcesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/team': {
       id: '/team'
       path: '/team'
@@ -265,7 +245,6 @@ const rootRouteChildren: RootRouteChildren = {
   MissionRoute: MissionRoute,
   NewsRoute: NewsRoute,
   ProgramsRoute: ProgramsRoute,
-  ResourcesRoute: ResourcesRoute,
   TeamRoute: TeamRoute,
 }
 export const routeTree = rootRouteImport

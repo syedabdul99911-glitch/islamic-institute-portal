@@ -1,29 +1,27 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, SectionTitle } from "@/components/site/PageHero";
-import { programmeGroups, posts, values } from "@/components/site/data";
+import { createFileRoute } from "@tanstack/react-router";
+import { PageHero, cardClass } from "@/components/site/PageHero";
+import { useContent } from "@/lib/content";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Our Team and Leadership — Lover of Deen Institution Online" },
-      { name: "description", content: "The teachers, scholars and leadership behind Lover of Deen Institution Online." },
-      { property: "og:title", content: "Our Team and Leadership — Lover of Deen Institution Online" },
-      { property: "og:description", content: "The teachers, scholars and leadership behind Lover of Deen Institution Online." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => pageHead("Our Team and Leadership", "The teachers, scholars and leadership behind the institution."),
   component: Page,
 });
 
-void Link; void SectionTitle; void programmeGroups; void posts; void values;
-
 function Page() {
+  const c = useContent("team");
   return (
     <>
-      <PageHero eyebrow="OUR TEAM" title="Team and Leadership" text="Dedicated teachers and scholars serving the Deen." />
+      <PageHero eyebrow="Our Team" title="Team and Leadership" text={c.intro} />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-20 sm:grid-cols-2 lg:grid-cols-4">
-        {["Founder", "Head Teacher", "Tajweed Instructor", "Programme Coordinator"].map((r) => (<article key={r} className="rounded-2xl border-t-4 border-gold bg-card p-7 shadow-elegant text-center"><div className="mx-auto h-24 w-24 rounded-full bg-primary islamic-pattern ring-4 ring-gold/40" /><h2 className="mt-4 font-display text-lg font-bold text-primary">[Name to be confirmed]</h2><p className="mt-1 text-sm text-gold">{r}</p></article>))}
+        {c.members.map((m, i) => (
+          <article key={i} className={`${cardClass} text-center`}>
+            {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className="mx-auto h-24 w-24 rounded-full object-cover ring-4 ring-gold/40" /> : <div className="mx-auto h-24 w-24 rounded-full bg-primary islamic-pattern ring-4 ring-gold/40" />}
+            <h2 className="mt-4 font-display text-lg font-bold text-primary">{m.name}</h2>
+            <p className="mt-1 text-sm text-gold">{m.role}</p>
+            {m.bio && <p className="mt-3 text-sm text-muted-foreground">{m.bio}</p>}
+          </article>
+        ))}
       </section>
     </>
   );

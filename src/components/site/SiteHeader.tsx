@@ -1,16 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import logo from "@/assets/lover-of-deen-logo.jpeg.asset.json";
+import { useContent } from "@/lib/content";
 import { navLinks } from "./data";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const settings = useContent("settings");
   return (
     <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-card/95 backdrop-blur-md">
       <div className="h-1 bg-gold-gradient" />
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Lover of Deen Institution Online — Home">
-          <img src={logo.url} alt="Lover of Deen Institution Online logo" className="h-16 w-auto sm:h-20" />
+          <img src={settings.logo} alt="Lover of Deen Institution Online logo" className="h-16 w-auto drop-shadow-sm sm:h-20" />
         </Link>
         <div className="flex items-center gap-3">
           <Link to="/donate" className="hidden sm:inline-block rounded-full bg-gold-gradient px-5 py-2.5 font-display text-[13px] font-bold tracking-wider text-accent-foreground shadow-elegant transition-transform hover:scale-105">
